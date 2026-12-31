@@ -167,3 +167,9 @@ The current implementation does not include automated ADF-to-PySpark orchestrati
 ## Project Status
 
 Core implementation and verification completed, including full and incremental ingestion, PySpark data processing, data-quality validation, batch logging, error handling and GitHub documentation.
+
+## PySpark Implementation
+
+The complete PySpark ETL implementation is available below:
+
+[View Azure Retail ETL PySpark Pipeline Notebook](./Azure_Retail_ETL_PySpark_Pipeline_ipynb.ipynb)
