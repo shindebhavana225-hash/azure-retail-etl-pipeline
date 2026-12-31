@@ -27,6 +27,10 @@ An industry-style retail data engineering project demonstrating full and increme
 
 **Outputs:** Processed records, quarantined records, data-quality reports and batch logs.
 
+## Architecture Diagram
+
+![Azure Retail ETL Pipeline Architecture](Azure%20Retail%20ETL%20Pipeline%20Architecture.png)
+
 ## Source Dataset
 
 The RetailDB database contains:
