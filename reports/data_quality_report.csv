@@ -1,5 +1,2 @@
-Metric,Value
-Total Records,43364.0
-Valid Records,43364.0
-Quarantined Records,0.0
-Rejected Percentage,0.82
+Total Records,Valid Records,Quarantined Records,Acceptance Percentage,Rejection Percentage,Duplicate OrderIDs,Future Orders in Valid Data,Record Reconciliation
+100010,99466,544,99.46,0.54,0,0,True
