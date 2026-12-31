@@ -1,0 +1,2 @@
+BatchID,RunTime,TotalRecords,ValidRecords,QuarantinedRecords,RejectedPercentage,Status,ErrorMessage
+RETAIL_FINAL_20261227,2026-12-27,100010,99466,544,0.54,Success,
