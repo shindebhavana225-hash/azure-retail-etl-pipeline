@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-An industry-style retail data engineering project demonstrating full and incremental data ingestion from SQL Server into Azure Data Lake Storage Gen2 (ADLS Gen2), followed by data processing, validation and batch logging using PySpark.
+An end-to-end retail data engineering project demonstrating full and incremental data ingestion from SQL Server into Azure Data Lake Storage Gen2 (ADLS Gen2), followed by data processing, data-quality validation, quarantine handling and batch logging using PySpark.
 
 ## Technology Stack
 
@@ -25,7 +25,7 @@ An industry-style retail data engineering project demonstrating full and increme
 
 **Processing:** PySpark in Google Colab
 
-**Outputs:** Processed records, quarantined records, data-quality reports and batch logs.
+**Outputs:** Processed records, quarantined records, data-quality reports and batch execution logs.
 
 ## Architecture Diagram
 
@@ -33,7 +33,7 @@ An industry-style retail data engineering project demonstrating full and increme
 
 ## Source Dataset
 
-The RetailDB database contains:
+The RetailDB database contains the following tables:
 
 - Customers
 - Products
@@ -47,25 +47,27 @@ The Orders table contains 100,010 records.
 
 ### 1. Full Data Ingestion
 
-- Configured Azure Data Factory and SHIR.
-- Connected the local SQL Server database to ADF.
+- Configured Azure Data Factory and Self-Hosted Integration Runtime.
+- Connected the local SQL Server database to Azure Data Factory.
 - Created linked services and datasets.
-- Implemented a full-load Copy activity.
-- Ingested Orders data into ADLS Gen2.
+- Implemented a full-load Copy activity for the Orders table.
+- Ingested the data into ADLS Gen2.
 
 ### 2. Incremental Data Loading
 
 Implemented an incremental ingestion pipeline using a SQL Server watermark table.
 
-Pipeline activities:
+**Pipeline activities:**
 
 1. Lookup_Watermark
 2. Copy_Incremental_Orders
 3. Update_Watermark
 
-The pipeline extracts records using LastModifiedDate and updates the watermark only after successful copying.
+The pipeline extracts records using `LastModifiedDate` and updates the watermark only after successful copying.
 
-Unique, timestamp-based filenames are used to preserve individual pipeline batches.
+Unique, timestamp-based filenames are generated for incremental batches to preserve individual outputs.
+
+Tested both incremental extraction with new records and execution when no new records were available.
 
 ### 3. PySpark Data Processing
 
@@ -89,6 +91,7 @@ Implemented data processing using PySpark:
 | Rejection rate | 0.54% |
 | Duplicate OrderIDs in valid data | 0 |
 | Future records in valid data | 0 |
+| Record reconciliation | Passed |
 
 *Results reflect the validation run performed on December 27, 2026.*
 
@@ -97,6 +100,7 @@ Implemented data processing using PySpark:
 Implemented batch-level logging to capture:
 
 - Batch ID
+- Execution timestamp
 - Execution status
 - Total records
 - Valid records
@@ -104,7 +108,7 @@ Implemented batch-level logging to capture:
 - Rejection percentage
 - Error details
 
-Tested both successful and simulated failed pipeline executions.
+Tested successful execution and simulated failure scenarios to verify error capture and execution logging.
 
 ## ADLS Gen2 Storage Structure
 
@@ -120,15 +124,23 @@ ADLS Gen2
 │       └── incremental/
 │
 ├── processed/
-│   └── Orders processed output
+│   └── Orders_Processed_*.csv
 │
 └── quarantine/
-    └── Orders quarantine output
+    └── Orders_Quarantine_*.csv
 ```
+
+## Reports
+
+Project validation and execution reports are available in the `reports/` directory:
+
+- `data_quality_report.csv`
+- `pipeline_batch_log.csv`
+- `final_validation_log.csv`
 
 ## Key Learnings
 
-- Full vs incremental data ingestion
+- Full and incremental data ingestion
 - Watermark-based extraction
 - Azure Data Factory pipeline development
 - Self-Hosted Integration Runtime configuration
@@ -141,8 +153,8 @@ ADLS Gen2
 
 Azure Data Factory was used for SQL Server ingestion into ADLS Gen2. PySpark transformations and data-quality processing were implemented separately in Google Colab using data stored in ADLS Gen2.
 
-The current implementation does not claim a fully automated ADF-to-PySpark orchestration workflow.
+The current implementation does not include automated ADF-to-PySpark orchestration.
 
 ## Project Status
 
-Core ingestion, data processing, validation and logging implementations completed. Final integration verification and portfolio documentation are in progress.
+Core implementation and verification completed, including full and incremental ingestion, PySpark data processing, data-quality validation, batch logging, error handling and GitHub documentation.
