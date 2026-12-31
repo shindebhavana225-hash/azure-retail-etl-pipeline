@@ -4,6 +4,15 @@
 
 An end-to-end retail data engineering project demonstrating full and incremental data ingestion from SQL Server into Azure Data Lake Storage Gen2 (ADLS Gen2), followed by data processing, data-quality validation, quarantine handling and batch logging using PySpark.
 
+## Project Highlights
+
+- Implemented full and incremental ingestion using Azure Data Factory.
+- Used SHIR to connect on-premises SQL Server with Azure.
+- Implemented watermark-based incremental extraction.
+- Processed 100,010 records using PySpark.
+- Achieved 99.46% valid-record acceptance.
+- Implemented quarantine handling and batch execution logging.
+  
 ## Technology Stack
 
 - Microsoft SQL Server
