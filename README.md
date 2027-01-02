@@ -88,8 +88,38 @@ Implemented data processing using PySpark:
 - Added quarantine reasons.
 - Performed duplicate and business-rule validations.
 - Stored processed and quarantined outputs in ADLS Gen2.
+### 4. Data Quality Results.
+### Gold Layer — Business Analytics
 
-### 4. Data Quality Results
+The validated Silver dataset is transformed into three business-ready analytical datasets using PySpark.
+
+**1. Monthly Sales Summary**
+- Monthly total revenue from completed orders.
+- Number of completed orders.
+- Average order value.
+
+**2. Order Status Summary**
+- Total orders by status.
+- Total order value by status.
+- Average order value by status.
+
+**3. Customer Sales Summary**
+- Completed orders per customer.
+- Total revenue per customer.
+- Average order value per customer.
+
+All three Gold datasets are stored in Azure Data Lake Storage Gen2:
+
+`processed/retail/gold/`
+
+| Gold Dataset | Records |
+|---|---:|
+| Monthly Sales | 24 |
+| Order Status | 4 |
+| Customer Sales | 5,006 |
+
+All uploaded datasets were downloaded and validated successfully against their expected record counts.
+### 5. Data Quality Results
 
 | Metric | Result |
 |---|---:|
@@ -104,7 +134,7 @@ Implemented data processing using PySpark:
 
 *Results reflect the validation run performed on December 27, 2026.*
 
-### 5. Batch Logging and Error Handling
+### 6. Batch Logging and Error Handling
 
 Implemented batch-level logging to capture:
 
